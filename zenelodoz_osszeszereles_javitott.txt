@@ -1,0 +1,24 @@
+// Zenélődoboz összeszerelés - javított változat
+// Megjegyzés: az OpenSCAD a use <...> utasítást csak modulokat tartalmazó .scad fájlokra hajtja végre,
+// és a use sorra nem lehet translate-t tenni. Ezért minden alkatrészt modulként kell hívni.
+// FIGYELEM: a fájlokat a rendszer .txt kiterjesztéssel menti, ezért .txt-re hivatkozunk.
+
+use <doboz.txt>
+use <fogaskerek.txt>
+use <fogsor.txt>
+use <ceruza_henger.txt>
+
+// 0. Doboz
+doboz();
+
+// 1. Fogaskerék-rendszer (alul)
+fogaskerek_rendszer();
+
+// 2. Fogsor
+translate([60, 0, 0])
+  fogsor();
+
+// 3. Ceruzás henger, vízszintes tengely
+translate([0, 0, 20])
+  rotate([0, 90, 0])
+    ceruza_henger();

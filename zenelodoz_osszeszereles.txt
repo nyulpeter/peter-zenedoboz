@@ -1,0 +1,20 @@
+// Zenélődoboz összeszerelés - összes alkatrész egy helyen
+// Használja a kiszámolt adatfájlokat
+
+// 0. Doboz/ház - a külső keret, ami mindent összefog
+use <doboz.txt>
+
+// 1. Fogaskerék-rendszer (alul)
+use <fogaskerek.txt>
+
+// 2. Fogsor (comb) - a hangoló fogak
+// Elhelyezve a nagy fogaskerék közelében, hogy a ceruzák elérjék
+translate([60, 0, 0])
+use <fogsor.txt>
+
+// 3. Ceruzás henger (cylinder) - a ceruzákkal játsza a zenét
+// A kis fogaskerék tengelyén ül (0,0), tengely magassága 5+15=20mm
+// Henger átmérő 40mm, sugár 20mm, középpontja a tengely tengelyén
+translate([0, 0, 20])
+rotate([90, 0, 0])  // Henger tengelye vízszintes, X irányba
+use <ceruza_henger.txt>

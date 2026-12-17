@@ -1,0 +1,68 @@
+// Fogaskerék-rendszer - zenélődoboz (modul)
+// Használat: use <fogaskerek.scad>
+// Majd hívás: fogaskerek_rendszer();
+
+// Fogaskerék modul
+module fogaskerek_rendszer() {
+    // Alaplap paraméterek
+    ALAPLAP_HOSSZ = 60;
+    ALAPLAP_SZEL = 68;
+    ALAPLAP_VASTAG = 5;
+
+    // Tengely paraméterek
+    TENYELY_ATMERO = 4;
+    TENYELY_HOSSZ = 15;
+
+    // Fogaskerék modul
+    MODUL = 1.0;
+
+    // Kis fogaskerék (a henger tengelyén)
+    KIS_FOG_SZAM = 12;
+    KIS_SUGAR = 6;
+    KIS_FOG_VASTAG = 4;
+
+    // Nagy fogaskerék
+    NAGY_FOG_SZAM = 48;
+    NAGY_SUGAR = 24;
+    NAGY_FOG_VASTAG = 4;
+
+    // Tengelytáv
+    TENGELY_TAV = 30;
+
+    // Fogak generálása
+    module fogak(sugar, fog_szam, fog_vastag) {
+        for (i = [0:fog_szam-1]) {
+            rotate([0, 0, i * 360 / fog_szam])
+            translate([sugar, 0, 0])
+            cube([fog_vastag, sugar * 2 * sin(180/fog_szam), 10], center=true);
+        }
+    }
+
+    // Kis fogaskerék
+    translate([0, 0, ALAPLAP_VASTAG + 5])
+    color("red")
+    fogak(KIS_SUGAR, KIS_FOG_SZAM, KIS_FOG_VASTAG);
+
+    // Nagy fogaskerék
+    translate([TENGELY_TAV, 0, ALAPLAP_VASTAG + 5])
+    color("blue")
+    fogak(NAGY_SUGAR, NAGY_FOG_SZAM, NAGY_FOG_VASTAG);
+
+    // Tengelyek
+    translate([0, 0, ALAPLAP_VASTAG])
+    cylinder(d=TENYELY_ATMERO, h=TENYELY_HOSSZ);
+
+    translate([TENGELY_TAV, 0, ALAPLAP_VASTAG])
+    cylinder(d=TENYELY_ATMERO, h=TENYELY_HOSSZ);
+
+    // Alaplap
+    color("gray")
+    cube([ALAPLAP_HOSSZ, ALAPLAP_SZEL, ALAPLAP_VASTAG], center=false);
+
+    // Tengely lyukak az alaplapon
+    translate([TENYELY_ATMERO, ALAPLAP_SZEL/2 - 10, -1])
+    cylinder(d=TENYELY_ATMERO + 0.5, h=ALAPLAP_VASTAG + 2);
+
+    translate([TENGELY_TAV - TENYELY_ATMERO, ALAPLAP_SZEL/2 - 10, -1])
+    cylinder(d=TENYELY_ATMERO + 0.5, h=ALAPLAP_VASTAG + 2);
+}

@@ -1,0 +1,74 @@
+// Doboz/ház - zenélődoboz (modul)
+// Használat: use <doboz.scad>; doboz();
+
+module doboz() {
+    DOBOZ_BELSO_SZEL = 70;
+    DOBOZ_BELSO_HOSSZ = 80;
+    DOBOZ_BELSO_MAGAS = 45;
+    FAL_VASTAG = 4;
+
+    DOBOZ_KULSO_SZEL = DOBOZ_BELSO_SZEL + 2 * FAL_VASTAG;
+    DOBOZ_KULSO_HOSSZ = DOBOZ_BELSO_HOSSZ + 2 * FAL_VASTAG;
+    DOBOZ_KULSO_MAGAS = DOBOZ_BELSO_MAGAS + FAL_VASTAG;
+
+    TENGELY_ATMERO = 4;
+    TENGELY_TAV = 30;
+    HENGER_HOSSZ = 60;
+    CERUZA_TENGELY_ATMERO = 3;
+    FOGSOR_HOSSZ = 65;
+    FOGSOR_SZEL = 20;
+    KORLAB_ATMERO = 6;
+    KORLAB_MAGAS = 3;
+
+    difference() {
+        union() {
+            // alsó lap
+            color("brown")
+            cube([DOBOZ_KULSO_HOSSZ, DOBOZ_KULSO_SZEL, FAL_VASTAG], center=true);
+
+            // hátfal
+            translate([0, -DOBOZ_KULSO_SZEL/2 + FAL_VASTAG/2, DOBOZ_KULSO_MAGAS/2])
+            color("brown")
+            cube([DOBOZ_KULSO_HOSSZ - 2*FAL_VASTAG, FAL_VASTAG, DOBOZ_KULSO_MAGAS - FAL_VASTAG], center=true);
+
+            // előfal
+            translate([0, DOBOZ_KULSO_SZEL/2 - FAL_VASTAG/2, DOBOZ_KULSO_MAGAS/2])
+            color("brown")
+            cube([DOBOZ_KULSO_HOSSZ - 2*FAL_VASTAG, FAL_VASTAG, DOBOZ_KULSO_MAGAS - FAL_VASTAG], center=true);
+
+            // bal oldalfal
+            translate([-DOBOZ_KULSO_HOSSZ/2 + FAL_VASTAG/2, 0, DOBOZ_KULSO_MAGAS/2])
+            color("brown")
+            cube([FAL_VASTAG, DOBOZ_BELSO_SZEL, DOBOZ_KULSO_MAGAS - FAL_VASTAG], center=true);
+
+            // jobb oldalfal
+            translate([DOBOZ_KULSO_HOSSZ/2 - FAL_VASTAG/2, 0, DOBOZ_KULSO_MAGAS/2])
+            color("brown")
+            cube([FAL_VASTAG, DOBOZ_BELSO_SZEL, DOBOZ_KULSO_MAGAS - FAL_VASTAG], center=true);
+        }
+
+        // fogaskerék tengelylyukak az oldalfalakban
+        for (sx = [-1, 1]) for (sy = [-1, 1])
+            translate([sx * (DOBOZ_KULSO_HOSSZ/2 - FAL_VASTAG/2), sy * TENGELY_TAV/2, 15])
+            rotate([0, 90, 0])
+            cylinder(d=TENGELY_ATMERO + 0.2, h=FAL_VASTAG + 1, center=true, $fn=24);
+
+        // ceruza henger tengelylyukak
+        for (sx = [-1, 1])
+            translate([sx * (DOBOZ_KULSO_HOSSZ/2 - FAL_VASTAG/2), 0, DOBOZ_KULSO_MAGAS - 10])
+            rotate([0, 90, 0])
+            cylinder(d=CERUZA_TENGELY_ATMERO + 0.2, h=FAL_VASTAG + 1, center=true, $fn=16);
+
+        // fogsor hézag a hátfalban
+        translate([0, -DOBOZ_KULSO_SZEL/2 + FAL_VASTAG/2, 20])
+        cube([FOGSOR_HOSSZ + 2, FAL_VASTAG + 2, 10], center=true);
+    }
+
+    // lábak az alsó lap alatt
+    for (sx = [-1, 1]) for (sy = [-1, 1])
+        translate([sx * (DOBOZ_KULSO_HOSSZ/2 - 10), sy * (DOBOZ_KULSO_SZEL/2 - 10), -FAL_VASTAG/2 - KORLAB_MAGAS/2])
+        color("black")
+        cylinder(d=KORLAB_ATMERO, h=KORLAB_MAGAS, center=true, $fn=12);
+}
+
+doboz();

@@ -1,0 +1,44 @@
+// Ceruzás henger - zenélődoboz (modul)
+// Használat: use <ceruza_henger.scad>
+// Majd: henger();
+
+HENGER_ATMERO = 40;
+HENGER_HOSSZ = 60;
+HENGER_SUGAR = HENGER_ATMERO / 2;
+CERUZA_HOSSZ = 5;
+
+ceruzak = [
+  [0, 0.0, 0.0, 2.0, 3.0],
+  [2, 30.0, 7.06, 2.0, 3.0],
+  [4, 60.0, 14.12, 2.0, 3.0],
+  [5, 90.0, 17.65, 2.0, 3.0],
+  [7, 120.0, 24.71, 2.0, 3.0],
+  [9, 150.0, 31.76, 2.0, 3.0],
+  [11, 180.0, 38.82, 2.0, 3.0],
+  [12, 210.0, 42.35, 2.0, 3.0],
+  [12, 240.0, 42.35, 2.0, 3.0],
+  [11, 255.0, 38.82, 2.0, 3.0],
+  [9, 270.0, 31.76, 2.0, 3.0],
+  [7, 285.0, 24.71, 2.0, 3.0],
+  [5, 300.0, 17.65, 2.0, 3.0],
+  [4, 315.0, 14.12, 2.0, 3.0],
+  [2, 330.0, 7.06, 2.0, 3.0],
+  [0, 345.0, 0.0, 2.0, 3.0]
+];
+
+module ceruza(szeles, magas, z_pos, szog) {
+    rotate([0, 0, szog])
+    translate([HENGER_SUGAR, 0, z_pos])
+    cube([CERUZA_HOSSZ, szeles, magas], center=true);
+}
+
+module henger() {
+    difference() {
+        cylinder(d=HENGER_ATMERO, h=HENGER_HOSSZ, $fn=100);
+        translate([0, 0, -1])
+        cylinder(d=4, h=HENGER_HOSSZ+2, $fn=20);
+        for (c = ceruzak) {
+            ceruza(c[3], c[4], c[2], c[1]);
+        }
+    }
+}

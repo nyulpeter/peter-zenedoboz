@@ -1,0 +1,67 @@
+// Fogsor (comb) - zenélődoboz (modul)
+// Használat: use <fogsor.scad>
+// Majd: fogsor();
+
+// Megjegyzés: az adatok (fogak pozíciói, méretek) kézzel beírt számok ebben a fájlban.
+// A json fájlokat az OpenSCAD use-zal nem tudja betölteni, ezért kiírjuk az adatokat is.
+
+module fogsor() {
+    // Alaplap paraméterek
+    ALAPLAP_HOSSZ = 65;      // mm
+    ALAPLAP_SZEL = 20;       // mm
+    ALAPLAP_VASTAG = 3;      // mm
+    FOG_TAVOLSAG = 3;        // mm
+
+    // Fogadatok (a fogsor_adatok.json-ből átvéve)
+    fogak = [
+        {index: 0, szelesseg_mm: 2.5, hosszusag_mm: 15, vastagsag_alap_mm: 1.2, vastagsag_teto_mm: 0.6},
+        {index: 1, szelesseg_mm: 2.3, hosszusag_mm: 14, vastagsag_alap_mm: 1.1, vastagsag_teto_mm: 0.55},
+        {index: 2, szelesseg_mm: 2.1, hosszusag_mm: 13, vastagsag_alap_mm: 1.0, vastagsag_teto_mm: 0.5},
+        {index: 3, szelesseg_mm: 1.9, hosszusag_mm: 12, vastagsag_alap_mm: 0.9, vastagsag_teto_mm: 0.45},
+        {index: 4, szelesseg_mm: 1.7, hosszusag_mm: 11, vastagsag_alap_mm: 0.8, vastagsag_teto_mm: 0.4},
+        {index: 5, szelesseg_mm: 1.5, hosszusag_mm: 10, vastagsag_alap_mm: 0.7, vastagsag_teto_mm: 0.35},
+        {index: 6, szelesseg_mm: 1.3, hosszusag_mm: 9, vastagsag_alap_mm: 0.6, vastagsag_teto_mm: 0.3},
+        {index: 7, szelesseg_mm: 1.1, hosszusag_mm: 8, vastagsag_alap_mm: 0.5, vastagsag_teto_mm: 0.25}
+    ];
+
+    // Alaplap
+    translate([-ALAPLAP_HOSSZ/2, -ALAPLAP_SZEL/2, 0])
+        cube([ALAPLAP_HOSSZ, ALAPLAP_SZEL, ALAPLAP_VASTAG]);
+
+    // Fogak generálása
+    for (fog = fogak) {
+        // Fog pozíció az alaplapon (x tengely mentén)
+        fog_x = -ALAPLAP_HOSSZ/2 + ALAPLAP_VASTAG + fog.index * (fog.szelesseg_mm + FOG_TAVOLSAG) + fog.szelesseg_mm/2;
+        
+        // Fog geometria: trapezoid profil, lineárisan csökkenő vastagság
+        // Használunk hull() két négyzet között az alap és a teteje között
+        fog_hosszusag = fog.hosszusag_mm;
+        fog_szel = fog.szelesseg_mm;
+        vastag_alap = fog.vastagsag_alap_mm;
+        vastag_teto = fog.vastagsag_teto_mm;
+        
+        // Fog pozíció y-ban (az alaplap széle felé kifelé)
+        fog_y = ALAPLAP_SZEL/2;
+        
+        // Fog alapja az alaplap tetején
+        translate([fog_x, fog_y, ALAPLAP_VASTAG])
+        rotate([90, 0, 0])  // felirányba húzzuk
+        hull() {
+            // Alap
+            translate([-fog_szel/2, 0, -vastag_alap/2])
+                cube([fog_szel, fog_hosszusag, vastag_alap]);
+            // Tető
+            translate([-fog_szel/2, fog_hosszusag, -vastag_teto/2])
+                cube([fog_szel, 0.1, vastag_teto]);
+        }
+    }
+
+    // Opcionális: Tengelylyukak az alaplapon a rögzítéshez
+    // Tengely sugár: 1.5mm, pozíció: bal és jobb szél
+    translate([-ALAPLAP_HOSSZ/2 + 10, 0, ALAPLAP_VASTAG/2])
+        rotate([90, 0, 0])
+        cylinder(d=3, h=ALAPLAP_SZEL+2);
+    translate([ALAPLAP_HOSSZ/2 - 10, 0, ALAPLAP_VASTAG/2])
+        rotate([90, 0, 0])
+        cylinder(d=3, h=ALAPLAP_SZEL+2);
+}
