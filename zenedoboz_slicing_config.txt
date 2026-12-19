@@ -1,0 +1,82 @@
+# PrusaSlicer konfiguráció - Zenedoboz 1:1 fizikai prototípus
+# Generálva: stl_keszito_javitott_v5.py STL fájlokhoz
+
+[global]
+printer_model = Prusa MK3S+
+filament_type = PLA
+layer_height = 0.2
+first_layer_height = 0.2
+perimeters = 3
+top_solid_layers = 5
+bottom_solid_layers = 5
+fill_density = 20
+fill_pattern = gyroid
+print_speed = 40
+first_layer_speed = 20
+travel_speed = 180
+nozzle_temperature = 200
+bed_temperature = 60
+cooling = 1
+fan_speed = 100
+support_material = 1
+support_material_pattern = rectilinear
+support_material_spacing = 2.5
+support_material_angle = 45
+support_material_contact_distance = 0.2
+support_material_interface_layers = 1
+support_material_interface_pattern = rectilinear
+support_material_enforce_layers = 0
+raft_layers = 0
+brim_width = 3
+skirt_loops = 2
+skirt_distance = 3
+skirt_height = 1
+elefant_foot_compensation = 0.2
+
+# Fésű - 100% töltés, 20 mm/s
+[filament:fesu]
+fill_density = 100
+print_speed = 20
+first_layer_speed = 15
+cooling = 1
+fan_speed = 100
+
+# Henger tüskékkel - tree support, 20% töltés
+[filament:henger]
+fill_density = 20
+support_material = 1
+support_material_style = organic
+tree_support_branch_diameter = 3
+tree_support_branch_angle = 45
+tree_support_tip_diameter = 0.8
+print_speed = 40
+
+# Fogaskerekek - 100% töltés a fogaknál
+[filament:fogaskerek]
+fill_density = 100
+print_speed = 20
+first_layer_speed = 15
+cooling = 1
+fan_speed = 100
+
+# Doboz alja és fedő - standard
+[filament:doboz]
+fill_density = 20
+print_speed = 40
+
+# Tengely és tengelykerekek - standard
+[filament:tengely]
+fill_density = 20
+print_speed = 40
+
+# Nyomtatási sorrend (PrusaSlicer-ben manuálisan beállítva):
+# 1. fesu.stl (filament:fesu)
+# 2. henger_tuskekkel.stl (filament:henger)
+# 3. fogaskerek_teljes.stl + fogaskerek_alap.stl (filament:fogaskerek)
+# 4. doboz_alja.stl + doboz_fedo.stl (filament:doboz)
+# 5. tengely.stl + tengelykerek_bal.stl + tengelykerek_jobb.stl (filament:tengely)
+
+# Szükséges csavarak:
+# M3x12: 8 db (doboz összeépítés)
+# M3x6 rögzítő: 1 db (tengely rögzítése)
+# Tengelykerék 8x3x4mm: 2 db (tengelykerekek beszerzése/nyomtatása)
